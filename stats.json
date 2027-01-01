@@ -1,0 +1,39 @@
+{
+ "generated_at_utc": "2027-01-01 12:13",
+ "repo": "efi-erfan/net-backup",
+ "iran": {
+  "sources": {
+   "radikal_iran": 206,
+   "xsparvin": 12
+  },
+  "raw_lines": 218,
+  "kept": 201,
+  "dropped": {
+   "missing_sni": 1,
+   "plaintext_vmess": 10,
+   "no_tls_vless_trojan": 2,
+   "bad_host": 4
+  },
+  "kept_output": 201
+ },
+ "global": {
+  "sources": {
+   "radikal_secure": 2931
+  },
+  "raw_lines": 2931,
+  "kept": 2925,
+  "dropped": {
+   "missing_sni": 4,
+   "unsupported_proto": 1,
+   "no_tls_vless_trojan": 1
+  },
+  "kept_after_cap": 300,
+  "kept_output": 300,
+  "cap": 300
+ },
+ "sources": {
+  "radikal_iran": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/refs/heads/main/iran/configs.txt",
+  "xsparvin": "https://raw.githubusercontent.com/xsparvin/xsparvin-config/main/configs.txt",
+  "radikal_secure": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/secure/configs.txt"
+ }
+}
