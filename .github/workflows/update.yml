@@ -1,0 +1,44 @@
+name: update-safe-subs
+
+on:
+  schedule:
+    # every 6 hours (UTC)
+    - cron: "17 */6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-safe-subs
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild safe subscriptions
+        env:
+          WORKER_URL: https://efi-safe-sub.efi-erfan.workers.dev
+        run: python3 build_safe_sub.py --out-dir .
+
+      - name: Commit changes if any
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add safe-iran.txt safe-iran-b64.txt safe-global.txt safe-global-b64.txt stats.json README.md
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "chore: refresh safe subscriptions ($(date -u +%Y-%m-%dT%H:%MZ))"
+            git push
+          fi
