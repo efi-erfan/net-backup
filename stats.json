@@ -1,30 +1,31 @@
 {
- "generated_at_utc": "2027-01-01 13:20",
+ "generated_at_utc": "2027-01-01 19:02",
  "repo": "efi-erfan/net-backup",
  "iran": {
   "sources": {
-   "radikal_iran": 183,
+   "radikal_iran": 142,
    "xsparvin": 12
   },
-  "raw_lines": 195,
-  "kept": 179,
+  "raw_lines": 154,
+  "kept": 133,
   "dropped": {
-   "missing_sni": 1,
    "plaintext_vmess": 9,
-   "no_tls_vless_trojan": 2,
+   "missing_sni": 1,
+   "no_tls_vless_trojan": 7,
    "bad_host": 4
   },
-  "kept_output": 179
+  "kept_output": 133
  },
  "global": {
   "sources": {
-   "radikal_secure": 2916
+   "radikal_secure": 2865
   },
-  "raw_lines": 2916,
-  "kept": 2911,
+  "raw_lines": 2865,
+  "kept": 2858,
   "dropped": {
-   "missing_sni": 3,
+   "missing_sni": 2,
    "unsupported_proto": 1,
+   "incomplete_reality": 3,
    "no_tls_vless_trojan": 1
   },
   "kept_after_cap": 300,
